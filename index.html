@@ -382,6 +382,14 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
 .props-l input[type=checkbox] { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .props-l b { display: block; }
 .props-l .pm { display: block; font-size: .8125rem; color: var(--muted, #667); }
+.props-conn { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+#props-cfgbox { display: grid; gap: 8px; margin: 10px 0 0; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; }
+#props-cfgbox label { display: grid; gap: 4px; font-size: .8125rem; } #props-cfgbox input { font: inherit; padding: 6px 8px; }
+.props-l .pa { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0 30px; }
+.props-l .pd { margin: 10px 0 0 30px; padding: 10px 12px; background: var(--paper, #f6f1e7); border-radius: 10px; font-size: .875rem; }
+.props-l .pd h4 { margin: 0 0 6px; font-size: .9375rem; } .props-l .pd ul, .props-l .pd ol { margin: 4px 0 8px; padding-left: 20px; }
+.props-l .pd li { border: 0; border-radius: 0; padding: 1px 0; display: list-item; }
+.props-l .pd select { font: inherit; padding: 3px 6px; } .props-l .pd .dud { color: #8a4b00; margin: 6px 0; }
 .props-l details { margin: 6px 0 0 30px; font-size: .875rem; }
 .props-l details p { white-space: pre-wrap; margin: 6px 0 0; max-height: 220px; overflow: auto; }
 #bk-props .cbadge { position: static; margin-left: 4px; }
@@ -607,6 +615,12 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     <div class="cart-head"><h2 id="props-h">Recetas del formulario</h2><button class="icon-btn" type="button" data-props-close aria-label="Cerrar">×</button></div>
     <div class="cart-body">
       <p class="hint" id="props-hint"></p>
+      <div class="props-conn"><button class="btn sm" type="button" id="props-fetch">Traer del formulario</button><button class="btn sm" type="button" id="props-cfg">Conexión…</button></div>
+      <div id="props-cfgbox" hidden>
+        <label>Dirección del script (la que acaba en /exec)<input id="pc-url" type="url" autocomplete="off"></label>
+        <label>Clave de acceso<input id="pc-tok" type="password" autocomplete="off"></label>
+        <button class="btn sm pri" type="button" id="pc-save">Guardar</button>
+      </div>
       <ul class="props-l" id="props-list"></ul>
     </div>
     <div class="cart-foot"><span class="hint" id="props-count"></span><button class="btn sm pri" type="button" id="props-copy">Copiar selección</button></div>
@@ -691,7 +705,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "Echar en molde y al frigo"
    }
   ],
-  "images": [],
+  "images": [
+   "img/r66.jpg",
+   "img/r67.jpg"
+  ],
   "own": true
  },
  {
@@ -868,11 +885,19 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    },
    {
     "type": "ing",
-    "text": "300g de harina panificable. Vale cualquier harina. Incluso mezclando 50% harina normal y 50% de fuerza. No es recomendable poner toda de fuerza, aunque no pasaría gran cosa."
+    "text": "Harina normal 150g"
    },
    {
     "type": "ing",
-    "text": "190g de liquido. Ver que pongo gramos, que es más fácil de medir. El líquido va desde 50% agua y 50% leche entera hasta 100% de leche entera. Cuanto más leche, mas esponjoso."
+    "text": "Harina de fuerza 150g"
+   },
+   {
+    "type": "ing",
+    "text": "Leche 100g"
+   },
+   {
+    "type": "ing",
+    "text": "Agua 80g"
    },
    {
     "type": "ing",
@@ -880,7 +905,7 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    },
    {
     "type": "ing",
-    "text": "De 20g a 30g de mantequilla. Un poco al gusto."
+    "text": "30g de mantequilla."
    },
    {
     "type": "ing",
@@ -889,10 +914,6 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    {
     "type": "ing",
     "text": "6g de levadura de panadería (2g si es levadura seca)."
-   },
-   {
-    "type": "ing",
-    "text": "Se necesita un molde de cake de unos 20 cm. Si es mas largo, hacer receta y media."
    },
    {
     "type": "step",
@@ -931,6 +952,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "Se deja tapado con un film hasta que suba. Aqui si que tiene que subir por encima del borde del molde. Puede ser como 2 o 3 veces su volumen y debería ser en no mas de 2 horas."
    },
    {
+    "type": "img",
+    "src": "img/r70.jpg"
+   },
+   {
     "type": "step",
     "text": "Ahora se pinta con leche por encima y al horno, que lo tenemos precalentado a unos 190 grados con calor solo abajo y sin ventilación."
    },
@@ -947,7 +972,53 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "Se saca y se deja enfriar."
    }
   ],
-  "images": []
+  "images": [
+   "img/r68.jpg",
+   "img/r69.jpg"
+  ],
+  "own": true,
+  "calc": [
+   {
+    "c": "harina-trigo",
+    "g": 150,
+    "t": "Harina normal 150g"
+   },
+   {
+    "c": "harina",
+    "g": 150,
+    "t": "Harina de fuerza 150g"
+   },
+   {
+    "c": "leche",
+    "g": 100,
+    "t": "Leche 100g"
+   },
+   {
+    "c": "agua",
+    "g": 80,
+    "t": "Agua 80g"
+   },
+   {
+    "c": "azucar",
+    "g": 15,
+    "t": "15g de azúcar."
+   },
+   {
+    "c": "mantequilla",
+    "g": 30,
+    "t": "30g de mantequilla."
+   },
+   {
+    "c": "sal",
+    "g": 6,
+    "t": "6g de sal"
+   },
+   {
+    "c": "levadura",
+    "g": 18,
+    "t": "6g de levadura de panadería (2g si es levadura seca)."
+   }
+  ]
  },
  {
   "id": 5,
@@ -1059,7 +1130,8 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "Se deja enfriar y luego a la nevera. Debe estar en la nevera unas 8 horas. Se desmolda y ya está"
    }
   ],
-  "images": []
+  "images": [],
+  "own": true
  },
  {
   "id": 7,
@@ -2205,7 +2277,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
   ],
   "images": [
    "img/r13.jpg"
-  ]
+  ],
+  "tested": true,
+  "url": "https://www.robinfoodtv.com/es/receta/pasta-cacio-e-pepe",
+  "video": "https://www.youtube.com/watch?v=IcRx-zMjWEE&t=26s"
  },
  {
   "id": 20,
@@ -4874,7 +4949,7 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
   "images": [
    "img/r61.jpg"
   ],
-  "own": true
+  "orig": true
  },
  {
   "id": 45,
@@ -4938,94 +5013,6 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    "img/r64.jpg"
   ],
   "tested": true
- },
- {
-  "id": 46,
-  "title": "Pan de molde (versión ficha)",
-  "category": "Panes y masas",
-  "blocks": [
-   {
-    "type": "ing",
-    "text": "Harina f / mf 400 g"
-   },
-   {
-    "type": "ing",
-    "text": "Leche 150 g"
-   },
-   {
-    "type": "ing",
-    "text": "Agua 100 g"
-   },
-   {
-    "type": "ing",
-    "text": "Azúcar 20 g"
-   },
-   {
-    "type": "ing",
-    "text": "Mantequilla 35 g"
-   },
-   {
-    "type": "ing",
-    "text": "Levadura pan 8 g"
-   },
-   {
-    "type": "ing",
-    "text": "Sal 8 g"
-   },
-   {
-    "type": "step",
-    "text": "Esto es un pan, no es un bizcocho, por lo que hay que amasar. Se necesita cierta técnica, aunque no mucha."
-   },
-   {
-    "type": "step",
-    "text": "Se pone en un bol amplio la harina con el azúcar."
-   },
-   {
-    "type": "step",
-    "text": "Yo suelo disolver la levadura en el líquido a temperatura un poco mayor que la ambiente (alrededor de 30 grados). La dejo reposar unos 5 o 10 minutos"
-   },
-   {
-    "type": "step",
-    "text": "Se echa el líquido en el bol y se mezcla harina-azúcar con liquidos-levadura. Se integra todo hasta que desaparezca la harina suelta y forme una masa. estará un poco pegajosa. Se deja en el bol unos 5 o 10 minutos. Depende de las harinas utilizadas se podrían poner hasta 10 g más de líquido, pero eso depende de los experimentos que vaya haciendo cada uno."
-   },
-   {
-    "type": "step",
-    "text": "Se coje la masa, que estará un poco menos pegajosa y se amasa muy poquito (30 seg). Entonces se añade la mantequilla a punto de pomada y la sal y se amasa con las manos preferiblemente en el bol hasta que la masa ha chupado toda la mantequilla. Entonces se lleva a la mesa y se empieza a amasar como a uno le venga mejor (en caso de dudas, youtube). No poner harina en la mesa. Y utilizar una rasqueta o cuchillo o lo que sea para recoger la masa que se vaya pegando."
-   },
-   {
-    "type": "step",
-    "text": "Yo amaso en tandas de 3 minutos y dejo descansar otros 3 minutos. Lo hago unas 3 veces, por lo que el amasado total es de 9 minutos. No debería hacer falta más, aunque si se hace un cuarto ciclo de amasado, no pasa nada."
-   },
-   {
-    "type": "step",
-    "text": "Al final debe quedar una masa muy homogénea lisa y sedosa, que no se pega nada a las manos. se hace una bola como recogiendo la masa por debajo y dándole tensión (que quede lo más redonda posible. Se mete en el bol (que, al estar un poco pringado de mantequilla, le va muy bien para que no se pegue). Y se deja tapado con un papel film entre una y dos horas dependiendo del fresquito del lugar donde se deje. Debe subir como el doble (o un poco menos) y por debajo del bol, si es de cristal, se tienen que ver las burbujitas de la fermentación."
-   },
-   {
-    "type": "step",
-    "text": "En ese momento se vuelca la masa en la encimera y se aplasta bien para desgasarla. Se va haciendo un rollo tipo brazo de gitano sellando cada media vuelta la unión de la masa (esto se ve también en youtube). al final se tiene un cilindro de la longitud del fondo del molde con la unión y los extremos sellados. Se pone en el molde engrasado con el pliegue hacia abajo."
-   },
-   {
-    "type": "step",
-    "text": "Se deja tapado con un film hasta que suba. Aquí sí que tiene que subir por encima del borde del molde. Puede ser como 2 o 3 veces su volumen y debería ser en no más de 2 horas."
-   },
-   {
-    "type": "step",
-    "text": "Ahora se pinta con leche por encima y al horno, que lo tenemos precalentado a unos 190 grados con calor solo abajo y sin ventilación."
-   },
-   {
-    "type": "step",
-    "text": "Se mete a media altura sobre la rejilla (si lo ponemos en la placa da mucho calor y se puede quemar el fondo). Aquí entra el horno de cada uno. Yo lo tengo unos 18 minutos hasta que se vea que ha crecido un poco más y que empieza a tener puntitos dorados por la parte de arriba. Entonces bajo el horno a 180 grados y lo dejo 5 minutos con calor arriba y abajo. Debería entonces estar perfecto."
-   },
-   {
-    "type": "step",
-    "text": "Pero lo dicho antes. Cada uno conoce su horno y tendrá que ajustarlo."
-   },
-   {
-    "type": "step",
-    "text": "Se saca y se deja enfriar."
-   }
-  ],
-  "images": []
  },
  {
   "id": 47,
@@ -5305,23 +5292,23 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    },
    {
     "type": "ing",
-    "text": "Fabes 1 Kg"
+    "text": "Fabes"
    },
    {
     "type": "ing",
-    "text": "Lacón curado 300 g"
+    "text": "Lacón curado"
    },
    {
     "type": "ing",
-    "text": "Panceta ibérica 150 g"
+    "text": "Tocino ibérico / Panceta ibérica"
    },
    {
     "type": "ing",
-    "text": "Chorizos 2"
+    "text": "Chorizos"
    },
    {
     "type": "ing",
-    "text": "Morcillas 1"
+    "text": "Morcillas"
    },
    {
     "type": "ing",
@@ -5356,7 +5343,7 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "Se coloca el resto del compango con las fabes y se pone a fuego medio / bajo durante 45 min. Mientras tanto ponemos el azafrán en hebra encima de la tapa para que se caliente"
    },
    {
-    "type": "step",
+    "type": "p",
     "text": "Se baja el fuego al mínimo (pero que siga hirviendo) y se añade el azafrán. Se deja cocer media hora"
    },
    {
@@ -5373,7 +5360,8 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    }
   ],
   "images": [
-   "img/r62.jpg"
+   "img/r55.jpg",
+   "img/r56.jpg"
   ],
   "tested": true
  },
@@ -5468,10 +5456,9 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    }
   ],
   "images": [
-   "img/r59.jpg",
+   "img/r71.jpg",
    "img/r57.jpg"
-  ],
-  "tested": true
+  ]
  },
  {
   "id": 51,
@@ -5589,14 +5576,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    {
     "type": "note",
     "text": "Consejo: usar los mejores chocolates que se puedan; la diferencia en el resultado final es importante."
-   },
-   {
-    "type": "note",
-    "text": "Se puede hacer de dos chocolates, combinando los diferentes tipos, arriba y abajo iguales y el de en medio, diferente. Lo único que cambia son las cantidades de los chocolates."
    }
   ],
   "images": [
-   "img/r60.jpg"
+   "img/r72.jpg"
   ],
   "own": true
  },
@@ -5707,22 +5690,27 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    }
   ],
   "images": [
-   "img/r58.jpg"
+   "img/r58.jpg",
+   "img/r73.jpg"
   ],
-  "tested": true
+  "own": true
  },
  {
   "id": 53,
-  "title": "Brioche basico",
+  "title": "Brioche básico",
   "category": "Panes y masas",
   "blocks": [
+   {
+    "type": "note",
+    "text": "Horno: 170–180 °C. Masa total: 1.446 g, 317 kcal por 100 g. Levadura siempre fresca (la seca es un tercio). Hoja Brioche del Excel de masas. Original con 6 g de levadura seca."
+   },
    {
     "type": "ing",
     "text": "342 g de huevos (52 %)"
    },
    {
     "type": "ing",
-    "text": "664 g de harina de fuerza (100 %)"
+    "text": "664 g de harina de fuerza W300 mínimo  (100 %)"
    },
    {
     "type": "ing",
@@ -5746,127 +5734,47 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    },
    {
     "type": "step",
-    "text": "En la amasadora (o bol, si se hace a mano) se añaden primero todos los líquidos: los huevos y toda la leche."
+    "text": "Mezclar huevos leche y harina y se mezcla todo"
    },
    {
     "type": "step",
-    "text": "Se añade la harina de fuerza (W 280–330). A mayor W, más líquido admite la masa."
+    "text": "Se hecha la levadura, el azucar y la sal y se sigue mezclando hasta que esté todo amasado y elástico"
    },
    {
     "type": "step",
-    "text": "Se mezcla a velocidad baja hasta obtener una masa homogénea pero todavía quebradiza (se rasga con facilidad al tirar de ella). Este es el punto de partida normal."
+    "text": "Se echa la mantequilla en dos tandas"
    },
    {
     "type": "step",
-    "text": "Se añaden juntos el azúcar y la levadura. Se mezcla todo y cuando está integrado, se añade la sal."
+    "text": "Una vez amasado se deja la prmera fermentación. Opciones.\n1h a temperatura ambiente\nUn rato a temperatura ambiente y toda la noche en el frigo \nTiene que subir al doble del volumen\nSi está en el frigo sacar con tiempo"
    },
    {
     "type": "step",
-    "text": "Se amasa a media velocidad (en tandas de unos 5 minutos), vigilando la temperatura de la masa: idealmente entre 24–28 ºC. Si se hace a mano, amasar en tandas de 3–4 minutos con descansos de 5 minutos."
+    "text": "cortar y formar: bolas para moldes redondos, rulos para rectangulares, etc."
    },
    {
     "type": "step",
-    "text": "Se comprueba el desarrollo del gluten con la prueba de la membrana («ventana»), haciéndolo con la masa ligeramente reposada."
+    "text": "DEjar subir hasta el doble"
    },
    {
     "type": "step",
-    "text": "Cuando la masa ofrece resistencia pero también extensibilidad, se añade la mantequilla (temperatura ambiente, en dados) en 2–3 tandas (a mano, en 4 tandas), dejando que se integre bien antes de añadir la siguiente. Opcionalmente se puede subir hasta un 20 % más de mantequilla si se tiene soltura con este tipo de masas."
+    "text": "Barnizar de huevo y meter al horno 170 / 180º"
    },
    {
     "type": "step",
-    "text": "Se sigue amasando hasta que la masa queda lisa, brillante, sedosa y muy extensible (llega a unos 28 ºC)."
+    "text": "Esperar hasta que esté hecho. Unos 35 min, pero depende del horno"
    },
    {
     "type": "step",
-    "text": "Se vuelca la masa y se deja en un bol con un poco de aceite (lo justo para que no se pegue, sin exceso)."
-   },
-   {
-    "type": "step",
-    "text": "Primera fermentación en bloque: Si se va a hornear el mismo día: dejar fermentar a temperatura ambiente unas 2,5–3 horas, haciendo al menos un pliegue. Si se hace en frío: dejar reposar la masa unos 30 minutos a temperatura ambiente y después meterla en la nevera 12–14 horas, hasta que duplique su volumen (sin necesidad de plegarla)."
-   },
-   {
-    "type": "step",
-    "text": "Dividir la masa (orientativo: piezas de ~650–700 g para un molde de brioche). No hace falta añadir harina ni aceite extra para dividir una masa fría, que es muy manejable."
-   },
-   {
-    "type": "step",
-    "text": "Dar forma: hacer pliegues hacia dentro dando tensión, dejando la parte lisa hacia fuera, y bolear. La pieza formada debe ocupar aproximadamente un tercio del molde."
-   },
-   {
-    "type": "step",
-    "text": "Colocar en el molde metálico con spray antiadherente, mantequilla o forrado de papel de horno"
-   },
-   {
-    "type": "step",
-    "text": "Fermentación final hasta duplicar el volumen (orientativo: ocupar unos dos tercios del molde), en un ambiente cálido, por ejemplo horno apagado precalentado unos minutos, o con un bol de agua recién hervida dentro para generar humedad y evitar que se forme corteza. El tiempo depende de la temperatura; ronda las 3 horas."
-   },
-   {
-    "type": "step",
-    "text": "Hornear: precalentar el horno a 200 ºC y bajar a 150 ºC al meter la pieza. Tras unos 20 minutos, bajar a 140 ºC y hornear 15–20 minutos más, vigilando que no se tueste demasiado por arriba antes de que suba del todo."
-   },
-   {
-    "type": "step",
-    "text": "Dejar enfriar antes de desmoldar."
-   },
-   {
-    "type": "h",
-    "text": "Consejos adicionales"
-   },
-   {
-    "type": "note",
-    "text": "Si a las 2–3 horas la masa apenas sube al sacarla de la nevera, la próxima vez subir la temperatura de fermentación o la cantidad de levadura."
-   },
-   {
-    "type": "note",
-    "text": "Se puede sustituir parte del proceso por un prefermento (de levadura o de masa madre joven, poco ácida), en biga (50 % de hidratación) o líquido, incluso hecho con leche en vez de agua."
-   },
-   {
-    "type": "note",
-    "text": "Receta pensada como base sencilla para iniciarse en masas enriquecidas (brioche); se puede complicar subiendo mantequilla, azúcar o cambiando el método de fermentación."
+    "text": "Sacar y dejar enfriar"
    }
   ],
   "images": [
-   "img/r63.jpg"
+   "img/r74.jpg"
   ],
+  "own": true,
   "tested": true,
-  "video": "https://www.youtube.com/watch?v=9Jb3wj72OZk",
-  "calc": [
-   {
-    "c": "huevo",
-    "g": 342,
-    "t": "342 g de huevos (52 %)"
-   },
-   {
-    "c": "harina",
-    "g": 664,
-    "t": "664 g de harina de fuerza (100 %)"
-   },
-   {
-    "c": "mantequilla",
-    "g": 190,
-    "t": "190 g de mantequilla (29 %)"
-   },
-   {
-    "c": "leche",
-    "g": 142,
-    "t": "142 g de leche entera (21 %)"
-   },
-   {
-    "c": "azucar",
-    "g": 76,
-    "t": "76 g de azúcar (11 %)"
-   },
-   {
-    "c": "sal",
-    "g": 14,
-    "t": "14 g de sal (2,1 %)"
-   },
-   {
-    "c": "levadura",
-    "g": 18,
-    "t": "18 g de levadura fresca (2,7 %)"
-   }
-  ]
+  "video": "https://www.youtube.com/watch?v=9Jb3wj72OZk"
  },
  {
   "id": 54,
@@ -5980,9 +5888,19 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    {
     "type": "ing",
     "text": "15 g de levadura fresca (6,0 %)"
+   },
+   {
+    "type": "img",
+    "src": "img/r76.jpg"
+   },
+   {
+    "type": "img",
+    "src": "img/r77.jpg"
    }
   ],
-  "images": []
+  "images": [
+   "img/r75.jpg"
+  ]
  },
  {
   "id": 57,
@@ -5992,6 +5910,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
    {
     "type": "note",
     "text": "Horno: 180 °C. Masa total: 1.051 g, 349 kcal por 100 g. Levadura siempre fresca (la seca es un tercio). Hoja Suizos, columna «Funcionan»: 3 huevos L contados a 60 g."
+   },
+   {
+    "type": "note",
+    "text": "Esta receta es el resultado de muchas pruebas con diferentes proporciones y diferentes harinas. Por eso la considero original mia."
    },
    {
     "type": "ing",
@@ -6022,47 +5944,47 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "21 g de levadura fresca (4,2 %)"
    }
   ],
-  "images": []
- },
- {
-  "id": 58,
-  "title": "Pan de leche (proporciones de la calculadora)",
-  "category": "Panes y masas",
-  "blocks": [
-   {
-    "type": "note",
-    "text": "Horno: 180 °C. Masa total: 444 g, 283 kcal por 100 g. Levadura siempre fresca (la seca es un tercio). Hoja2, columna M."
-   },
-   {
-    "type": "ing",
-    "text": "60 g de huevos (27 %)"
-   },
-   {
-    "type": "ing",
-    "text": "225 g de harina de fuerza (100 %)"
-   },
-   {
-    "type": "ing",
-    "text": "25 g de mantequilla (11 %)"
-   },
-   {
-    "type": "ing",
-    "text": "90 g de leche entera (40 %)"
-   },
-   {
-    "type": "ing",
-    "text": "35 g de azúcar (16 %)"
-   },
-   {
-    "type": "ing",
-    "text": "3 g de sal (1,3 %)"
-   },
-   {
-    "type": "ing",
-    "text": "6 g de levadura fresca (2,7 %)"
-   }
+  "images": [
+   "img/r75.jpg"
   ],
-  "images": []
+  "orig": true,
+  "calc": [
+   {
+    "c": "huevo",
+    "g": 180,
+    "t": "180 g de huevos (36 %)"
+   },
+   {
+    "c": "harina",
+    "g": 500,
+    "t": "500 g de harina de fuerza (100 %)"
+   },
+   {
+    "c": "mantequilla",
+    "g": 165,
+    "t": "165 g de mantequilla (33 %)"
+   },
+   {
+    "c": "leche",
+    "g": 80,
+    "t": "80 g de leche entera (16 %)"
+   },
+   {
+    "c": "azucar",
+    "g": 100,
+    "t": "100 g de azúcar (20 %)"
+   },
+   {
+    "c": "sal",
+    "g": 5,
+    "t": "5 g de sal (1,0 %)"
+   },
+   {
+    "c": "levadura",
+    "g": 21,
+    "t": "21 g de levadura fresca (4,2 %)"
+   }
+  ]
  },
  {
   "id": 59,
@@ -6102,43 +6024,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "17 g de levadura fresca (4,0 %)"
    }
   ],
-  "images": []
- },
- {
-  "id": 60,
-  "title": "Pan de molde (proporciones de la calculadora)",
-  "category": "Panes y masas",
-  "blocks": [
-   {
-    "type": "note",
-    "text": "Horno: 190–200 °C. Masa total: 827 g, 258 kcal por 100 g. Levadura siempre fresca (la seca es un tercio). Hoja2, columna T. Sin huevo: se calcula por harina o por moldes."
-   },
-   {
-    "type": "ing",
-    "text": "450 g de harina de fuerza (100 %)"
-   },
-   {
-    "type": "ing",
-    "text": "37 g de mantequilla (8,2 %)"
-   },
-   {
-    "type": "ing",
-    "text": "300 g de leche entera (67 %)"
-   },
-   {
-    "type": "ing",
-    "text": "22 g de azúcar (4,9 %)"
-   },
-   {
-    "type": "ing",
-    "text": "9 g de sal (2,0 %)"
-   },
-   {
-    "type": "ing",
-    "text": "9 g de levadura fresca (2,0 %)"
-   }
+  "images": [
+   "img/r78.jpg"
   ],
-  "images": []
+  "own": true
  },
  {
   "id": 61,
@@ -6198,7 +6087,10 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
     "text": "Hornear a 250 º unos 20 min."
    }
   ],
-  "images": []
+  "images": [
+   "img/r79.jpg"
+  ],
+  "own": true
  },
  {
   "id": 62,
@@ -6259,6 +6151,350 @@ textarea.fld { resize: vertical; min-height: 44px; font-family: var(--f-body); f
   ],
   "tested": true,
   "url": "https://recetasdecocina.elmundo.es/2022/09/cebollitas-francesas-glaseadas-receta-guarnicion-carne.html"
+ },
+ {
+  "id": 63,
+  "title": "Alubias de Tolosa",
+  "category": "Carnes y guisos",
+  "blocks": [
+   {
+    "type": "h",
+    "text": "Para las alubias solas"
+   },
+   {
+    "type": "ing",
+    "text": "1 kg de alubias negras de Tolosa"
+   },
+   {
+    "type": "ing",
+    "text": "4 l de agua"
+   },
+   {
+    "type": "ing",
+    "text": "1 chorro de aceite de oliva"
+   },
+   {
+    "type": "ing",
+    "text": "Sal"
+   },
+   {
+    "type": "h",
+    "text": "Sacramentos"
+   },
+   {
+    "type": "ing",
+    "text": "2 morcillas de Beasain, hermosas"
+   },
+   {
+    "type": "ing",
+    "text": "Tocino ibérico cortado en láminas"
+   },
+   {
+    "type": "ing",
+    "text": "Media berza"
+   },
+   {
+    "type": "ing",
+    "text": "Guindillas de Ibarra (1 bote pequeño)"
+   },
+   {
+    "type": "step",
+    "text": "Poner las alubias en una cazuela (esta alubia no necesita remojo), lavarlas y tirar esta agua, poniendo otra."
+   },
+   {
+    "type": "step",
+    "text": "Añadir cuatro litros de agua fría por kilo de alubia, en una cazuela, a poder ser, más alta que ancha, con un chorro de aceite de oliva, y poner a fuego fuerte hasta que empiece a hervir, durante 2 horas y media aproximadamente."
+   },
+   {
+    "type": "step",
+    "text": "Bajar a fuego suave y dejar que la alubia se vaya haciendo suavemente, manteniendo siempre un pequeño hervor."
+   },
+   {
+    "type": "step",
+    "text": "Nunca remover introduciendo nada en la alubia: simplemente coger el asa y agitar en círculos suavemente. De esta manera se observa si necesita más agua. Si es necesario, añadir agua, siempre fría, muy poco a poco, sin dejar de perder los pequeños borbotones de la alubia."
+   },
+   {
+    "type": "step",
+    "text": "Cuando la alubia esté hecha, añadir la sal, dejar cocer unos minutos más y dejarla reposar fuera del fuego para que su caldo espese."
+   },
+   {
+    "type": "step",
+    "text": "Mientras, preparar los sacramentos por separado. Presentar las guindillas de Ibarra encurtidas, en un vaso de chupito, con sal gruesa y un poco de aceite de oliva."
+   },
+   {
+    "type": "step",
+    "text": "Cocer la morcilla de Beasain durante 1 hora aproximadamente y dejar reposar hasta el momento de cortarla."
+   },
+   {
+    "type": "step",
+    "text": "Cortar el tocino ibérico en finas lonchas, como si de jamón se tratara, con un poco de sal gruesa, y servirlo en un plato un poco atemperado."
+   },
+   {
+    "type": "step",
+    "text": "Cocer la berza siempre con una breve cocción (en agua, sal y aceite), casi sin dejar que toque el agua; escurrirla y saltearla con un poco de ajo."
+   },
+   {
+    "type": "note",
+    "text": "Si la morcilla ya viene cocida, solo hay que calentarla."
+   },
+   {
+    "type": "note",
+    "text": "Las alubias no necesitan remojo."
+   }
+  ],
+  "images": [
+   "img/r80.jpg"
+  ],
+  "tested": true,
+  "url": "https://www.robinfoodtv.com/es/receta/alubias-de-tolosa"
+ },
+ {
+  "id": 64,
+  "title": "Merluza en salsa verde",
+  "category": "Pescados y mariscos",
+  "blocks": [
+   {
+    "type": "ing",
+    "text": "4 lomos de merluza de 200 g desespinados"
+   },
+   {
+    "type": "ing",
+    "text": "2 cucharadas soperas de aceite de oliva virgen"
+   },
+   {
+    "type": "ing",
+    "text": "3 dientes de ajo picados"
+   },
+   {
+    "type": "ing",
+    "text": "1 pizca de guindilla"
+   },
+   {
+    "type": "ing",
+    "text": "Pizca de vino blanco"
+   },
+   {
+    "type": "ing",
+    "text": "Perejil picado"
+   },
+   {
+    "type": "ing",
+    "text": "24 almejas grandes (Opcional)"
+   },
+   {
+    "type": "ing",
+    "text": "20 kokotxas grandes, limpias de pieles y espinas (opcional)"
+   },
+   {
+    "type": "ing",
+    "text": "0,25 l de caldo de pescado o agua"
+   },
+   {
+    "type": "ing",
+    "text": "Una pizca de harina"
+   },
+   {
+    "type": "ing",
+    "text": "Sal"
+   },
+   {
+    "type": "ing",
+    "text": "Ajo picado frito y escurrido"
+   },
+   {
+    "type": "step",
+    "text": "Sazonar ligeramente la merluza con antelación."
+   },
+   {
+    "type": "step",
+    "text": "Limpiar las kokotxas de merluza y sazonarlas."
+   },
+   {
+    "type": "step",
+    "text": "\"Bailar\" en aceite el ajo y la guindilla."
+   },
+   {
+    "type": "step",
+    "text": "Enharinar la merluza ligeramente, colocarla piel arriba y dar vueltas en vaivén."
+   },
+   {
+    "type": "step",
+    "text": "Echar el vino blanco y el perejil."
+   },
+   {
+    "type": "step",
+    "text": "Añadir el agua e ir haciendo la salsa poco a poco, unos 2 minutos."
+   },
+   {
+    "type": "step",
+    "text": "Dar la vuelta al pescado, piel hacia abajo, y dejarlo otros 2 minutos sin dejar de menear e ir rociando continuamente. Añadir un poco de perejil."
+   },
+   {
+    "type": "step",
+    "text": "Colocar las kokotxas sobre los lomos de pescado."
+   },
+   {
+    "type": "step",
+    "text": "Tapar la cazuela y dejar a fuego suave."
+   },
+   {
+    "type": "step",
+    "text": "En una sartén con un poco de vino blanco, abrir las almejas y retirarlas conforme se abren."
+   },
+   {
+    "type": "step",
+    "text": "Reducir el jugo de almejas y añadirlo a la salsa."
+   },
+   {
+    "type": "step",
+    "text": "Meter las almejas en la cazuela."
+   },
+   {
+    "type": "step",
+    "text": "Espolvorear con perejil y rociar los lomos con la salsa."
+   },
+   {
+    "type": "step",
+    "text": "Añadir un hilo de aceite de oliva crudo."
+   },
+   {
+    "type": "step",
+    "text": "Fuera ya del fuego, ligar la salsa con un movimiento de vaivén."
+   },
+   {
+    "type": "step",
+    "text": "Darle el punto de sal si es necesario, pues las almejas terminan de sazonar la cazuela."
+   },
+   {
+    "type": "step",
+    "text": "Añadir otro poco de perejil picado por encima y servir."
+   },
+   {
+    "type": "note",
+    "text": "Es importante que la intensidad del fuego y los movimientos de la cazuela sean suaves."
+   },
+   {
+    "type": "note",
+    "text": "A revisar:\nNo se indica cuánta antelación necesita sazonar la merluza.\nNo aparece la cantidad de perejil picado, ni de sal.\nLa cantidad de vino blanco es solo \"pizca\" y \"un poco\" para las almejas.\nNo se dice cuándo ni cómo se usa el ajo picado frito y escurrido de la lista.\nNo se indica cuánto tiempo se baila el ajo con la guindilla.\nNo se indica el tiempo de cocción con la cazuela tapada a fuego suave.\nNo se indica el tiempo para reducir el jugo de las almejas.\nNo se especifica la cantidad del hilo de aceite crudo.\nNo se dice si se usa caldo de pescado o agua en la salsa (el paso solo menciona agua).\nNo se indica en qué momento se añaden las almejas respecto a la cocción tapada."
+   }
+  ],
+  "images": [
+   "img/r81.jpg",
+   "img/r82.jpg"
+  ],
+  "tested": true,
+  "url": "https://www.robinfoodtv.com/es/receta/merluza-en-salsa-verde-con-almejas-y-kokotxas"
+ },
+ {
+  "id": 65,
+  "title": "Tarta de queso de La viña",
+  "category": "Postres y repostería",
+  "blocks": [
+   {
+    "type": "h",
+    "text": "Tamaño grande"
+   },
+   {
+    "type": "ing",
+    "text": "1 kg de queso crema"
+   },
+   {
+    "type": "ing",
+    "text": "500 g de nata para montar"
+   },
+   {
+    "type": "ing",
+    "text": "1 cucharada de harina"
+   },
+   {
+    "type": "ing",
+    "text": "7 huevos"
+   },
+   {
+    "type": "ing",
+    "text": "400 g de azúcar"
+   },
+   {
+    "type": "h",
+    "text": "Tamaño pequeño"
+   },
+   {
+    "type": "ing",
+    "text": "600 g de queso crema"
+   },
+   {
+    "type": "ing",
+    "text": "250 g de nata"
+   },
+   {
+    "type": "ing",
+    "text": "20 g de harina"
+   },
+   {
+    "type": "ing",
+    "text": "4 huevos"
+   },
+   {
+    "type": "ing",
+    "text": "200 g de azúcar"
+   },
+   {
+    "type": "step",
+    "text": "Precalentar el horno a 200º con calor arriba y abajo (sin ventilador)."
+   },
+   {
+    "type": "step",
+    "text": "Batir el queso hasta que no tenga grumos."
+   },
+   {
+    "type": "step",
+    "text": "Añadir el azúcar y unir."
+   },
+   {
+    "type": "step",
+    "text": "Añadir los huevos uno a uno, uniéndolos a medida que se añaden."
+   },
+   {
+    "type": "step",
+    "text": "Incorporar la harina."
+   },
+   {
+    "type": "step",
+    "text": "Incorporar la nata."
+   },
+   {
+    "type": "step",
+    "text": "Forrar el molde con papel de horno, de manera que sobresalga. Humedecer el papel un poco para que se adapte."
+   },
+   {
+    "type": "step",
+    "text": "Hornear a altura media. Unos 45 min si quieres textura suelta y 50 min si la quieres más compacta."
+   },
+   {
+    "type": "step",
+    "text": "Dejar enfriar con la puerta del horno entreabierta durante 4-5 h."
+   },
+   {
+    "type": "step",
+    "text": "Meter en la nevera."
+   },
+   {
+    "type": "note",
+    "text": "La pequeña en un molde de 20 cm de diametro. La grande de 25 cm"
+   },
+   {
+    "type": "note",
+    "text": "Tiempo de horno indicado: tamaño grande 45-50 min; tamaño pequeño 40-45 min."
+   },
+   {
+    "type": "note",
+    "text": "Si se dora mucho, cubrir con papel plata."
+   }
+  ],
+  "images": [
+   "img/r83.jpg",
+   "img/r84.jpg"
+  ]
  }
 ]</script>
 <script type="text/plain" id="tpl"></script>
@@ -7894,29 +8130,121 @@ document.addEventListener("keydown", e => {
 }, true);
 
 /* ---------- recetas propuestas por el formulario (solo administrador) ---------- */
-const PROPS = (() => { try { return JSON.parse($("props").textContent) || []; } catch (e) { return []; } })();
-let propSel = new Set(); try { propSel = new Set(JSON.parse(localStorage.getItem("recetario-props-v1") || "[]")); } catch (e) {}
-const propOpen = () => PROPS.filter(p => !p.done);
+let PROPS = (() => { try { return JSON.parse($("props").textContent) || []; } catch (e) { return []; } })();
+const lsJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "") || d; } catch (e) { return d; } };
+const lsS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let propSel = new Set(lsJ("recetario-props-v1", []));
+let PDRAFT = lsJ("recetario-props-drafts-v1", {});
+let PDONE = lsJ("recetario-props-done-v1", {});
+let PCFG = lsJ("recetario-form-v1", { url: "", tok: "" });
+const PBUSY = new Set();
+const isDone = p => p.done || PDONE[p.key] || "";
+const propOpen = () => PROPS.filter(p => !isDone(p));
 function propsBadge() { const n = propOpen().length, b = $("props-n"); b.hidden = !n; b.textContent = n; }
-function savePropSel() { try { localStorage.setItem("recetario-props-v1", JSON.stringify([...propSel])); } catch (e) {} }
+function savePropSel() { lsS("recetario-props-v1", [...propSel]); }
+const PBLK = ["h", "ing", "step", "note"];
+function cleanDraft(c) {
+  if (!c || typeof c !== "object" || c.error) return null;
+  const blocks = (Array.isArray(c.blocks) ? c.blocks : []).map(b => ({ type: PBLK.includes(b && b.type) ? b.type : "p", text: String((b && b.text) || "").trim().slice(0, 2000) })).filter(b => b.text);
+  if (!blocks.length) return null;
+  return { title: String(c.title || "").trim().slice(0, 120) || "Receta sin título", category: CATS.some(x => x[0] === c.category) ? c.category : CATS[CATS.length - 1][0], blocks, dudas: (Array.isArray(c.dudas) ? c.dudas : []).map(x => String(x).slice(0, 300)).slice(0, 12) };
+}
+function draftHtml(i, d) {
+  let n = 0;
+  const parts = []; let cur = null;
+  const flush = () => { if (cur) parts.push(cur); cur = null; };
+  for (const b of d.blocks) {
+    if (b.type === "ing") { if (!cur || cur.t !== "ul") { flush(); cur = { t: "ul", h: [] }; } cur.h.push(`<li>${esc(b.text)}</li>`); }
+    else if (b.type === "step") { if (!cur || cur.t !== "ol") { flush(); cur = { t: "ol", h: [] }; } cur.h.push(`<li>${esc(b.text)}</li>`); }
+    else { flush(); parts.push({ t: "p", h: [b.type === "h" ? `<b>${esc(b.text)}</b>` : esc(b.text)] }); }
+  }
+  flush();
+  const body = parts.map(x => x.t === "p" ? `<p style="margin:4px 0">${x.h[0]}</p>` : `<${x.t}>${x.h.join("")}</${x.t}>`).join("");
+  const sel = `<select data-pcat="${i}">${CATS.map(c => `<option${c[0] === d.category ? " selected" : ""}>${esc(c[0])}</option>`).join("")}</select>`;
+  return `<div class="pd"><h4>${esc(d.title)}</h4><p style="margin:0 0 6px">Categoría: ${sel}</p>${body}${d.dudas.length ? `<div class="dud"><b>A revisar:</b><ul>${d.dudas.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}<div class="pa" style="margin-left:0"><button class="btn sm pri" type="button" data-pint="${i}">Integrar en el recetario</button><button class="btn sm" type="button" data-pdis="${i}">Descartar borrador</button></div></div>`;
+}
 function renderProps() {
-  $("props-hint").textContent = PROPS.length ? "Marca las recetas que quieres integrar, pulsa «Copiar selección» y pégame el texto en el chat. La lista es la que cargué al preparar esta página; para actualizarla, pídeme que revise el formulario." : "No hay propuestas cargadas. Pídeme que revise el formulario y prepare de nuevo la página.";
-  $("props-list").innerHTML = PROPS.map((p, i) => `<li class="${p.done ? "done" : ""}"><label><input type="checkbox" data-pi="${i}"${p.done ? " disabled checked" : (propSel.has(p.key) ? " checked" : "")}><span><b>${esc(p.title)}</b><span class="pm">${esc(p.date)}${p.who ? " · " + esc(p.who) : ""}${p.done ? " · " + esc(p.done) : ""}</span>${p.url ? `<span class="pm"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></span>` : ""}</span></label>${p.text ? `<details><summary>Ver texto enviado</summary><p>${esc(p.text)}</p></details>` : ""}</li>`).join("");
-  const n = PROPS.filter(p => !p.done && propSel.has(p.key)).length;
+  const conn = !!(PCFG.url && PCFG.tok);
+  $("props-hint").textContent = conn ? "Pulsa «Traer del formulario» para ver las últimas recetas. En cada una puedes limpiarla con Claude de forma automática o copiarla para limpiarla en el chat." : "Para limpiar recetas sin abrir el chat, entra en «Conexión…» y pon la dirección del script y la clave. Mientras tanto puedes marcar recetas y copiarlas para el chat.";
+  $("props-fetch").disabled = !conn || PBUSY.has("list");
+  $("props-list").innerHTML = PROPS.map((p, i) => {
+    const dn = isDone(p), d = PDRAFT[p.key] && cleanDraft(PDRAFT[p.key]);
+    const acts = dn ? "" : `<div class="pa"><button class="btn sm" type="button" data-pclean="${i}"${conn && !PBUSY.has(p.key) ? "" : " disabled"}>${PBUSY.has(p.key) ? "Limpiando…" : d ? "Limpiar de nuevo" : "Limpiar automáticamente"}</button><button class="btn sm" type="button" data-pchat="${i}">Copiar para el chat</button></div>`;
+    return `<li class="${dn ? "done" : ""}"><label><input type="checkbox" data-pi="${i}"${dn ? " disabled checked" : (propSel.has(p.key) ? " checked" : "")}><span><b>${esc(p.title)}</b><span class="pm">${esc(p.date)}${p.who ? " · " + esc(p.who) : ""}${dn ? " · " + esc(dn) : ""}</span>${p.url ? `<span class="pm"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></span>` : ""}</span></label>${acts}${!dn && d ? draftHtml(i, d) : ""}${p.text ? `<details><summary>Ver texto enviado</summary><p>${esc(p.text)}</p></details>` : ""}</li>`;
+  }).join("");
+  const n = PROPS.filter(p => !isDone(p) && propSel.has(p.key)).length;
   $("props-count").textContent = n ? `${n} marcada${n === 1 ? "" : "s"}` : "Ninguna marcada";
   $("props-copy").disabled = !n;
 }
-$("bk-props").addEventListener("click", () => { if (!admin) return; renderProps(); $("props-ov").hidden = false; });
-$("props-ov").addEventListener("click", e => {
+async function propsCall(params) {
+  if (!PCFG.url || !PCFG.tok) throw new Error("Falta la conexión con el formulario.");
+  const u = new URL(PCFG.url); u.searchParams.set("token", PCFG.tok);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  let r; try { r = await fetch(u.toString()); } catch (e) { throw new Error("No he podido conectar con el script. Revisa la dirección."); }
+  let j; try { j = await r.json(); } catch (e) { throw new Error("El script no ha respondido bien. Revisa que esté publicado para «Cualquier usuario»."); }
+  if (!j.ok) throw new Error(j.error === "token" ? "La clave de acceso no es correcta." : (j.error || "Error del script."));
+  return j;
+}
+function mergeProps(items) {
+  let added = 0;
+  for (const it of items) {
+    if (!it || !it.key) continue;
+    const ex = PROPS.find(p => p.key === it.key || (norm(p.title) === norm(it.title || "") && String(p.date).slice(0, 10) === String(it.date || "").slice(0, 10)));
+    if (it.clean && !PDRAFT[(ex || it).key] && cleanDraft(it.clean)) PDRAFT[(ex || it).key] = it.clean;
+    if (ex) continue;
+    PROPS.push({ key: String(it.key), title: String(it.title || "Sin título"), date: String(it.date || ""), who: String(it.who || ""), url: String(it.url || ""), text: String(it.text || ""), done: "" }); added++;
+  }
+  lsS("recetario-props-drafts-v1", PDRAFT);
+  return added;
+}
+$("bk-props").addEventListener("click", () => { if (!admin) return; $("pc-url").value = PCFG.url || ""; $("pc-tok").value = PCFG.tok || ""; renderProps(); $("props-ov").hidden = false; });
+$("props-cfg").addEventListener("click", () => { $("props-cfgbox").hidden = !$("props-cfgbox").hidden; });
+$("pc-save").addEventListener("click", () => { PCFG = { url: $("pc-url").value.trim(), tok: $("pc-tok").value.trim() }; lsS("recetario-form-v1", PCFG); $("props-cfgbox").hidden = true; renderProps(); toast("Conexión guardada."); });
+$("props-fetch").addEventListener("click", async () => {
+  PBUSY.add("list"); renderProps();
+  try { const j = await propsCall({ action: "list" }); const n = mergeProps(j.items || []); toast(n ? `${n} receta${n === 1 ? "" : "s"} nueva${n === 1 ? "" : "s"}.` : "No hay recetas nuevas."); }
+  catch (e) { toast(e.message); }
+  PBUSY.delete("list"); propsBadge(); renderProps();
+});
+function propChatText(list) { return "Integra en el recetario estas recetas propuestas por el formulario:\n" + list.map(p => `- ${p.title} (enviada ${p.date}${p.who ? ", de " + p.who : ""})`).join("\n"); }
+async function copyText(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); toast(okMsg); }
+  catch (e) { window.prompt("Copia este texto y pégalo en el chat:", txt); }
+}
+$("props-ov").addEventListener("click", async e => {
   if (e.target.closest("[data-props-close]") || e.target.id === "props-ov") { $("props-ov").hidden = true; return; }
   const c = e.target.closest("input[data-pi]");
-  if (c) { const p = PROPS[+c.dataset.pi]; c.checked ? propSel.add(p.key) : propSel.delete(p.key); savePropSel(); renderProps(); }
+  if (c) { const p = PROPS[+c.dataset.pi]; c.checked ? propSel.add(p.key) : propSel.delete(p.key); savePropSel(); renderProps(); return; }
+  const bt = e.target.closest("button"); if (!bt) return;
+  if (bt.dataset.pchat != null) { const p = PROPS[+bt.dataset.pchat]; copyText(propChatText([p]), "Copiado. Pégalo en el chat con Claude."); return; }
+  if (bt.dataset.pclean != null) {
+    const p = PROPS[+bt.dataset.pclean]; PBUSY.add(p.key); renderProps();
+    try {
+      const j = await propsCall({ action: "clean", key: p.key });
+      if (!cleanDraft(j.clean)) throw new Error((j.clean && j.clean.error) || "No he podido sacar una receta de ese texto. Prueba con «Copiar para el chat».");
+      PDRAFT[p.key] = j.clean; lsS("recetario-props-drafts-v1", PDRAFT); toast("Borrador listo. Revísalo y pulsa «Integrar».");
+    } catch (err) { toast(err.message); }
+    PBUSY.delete(p.key); renderProps(); return;
+  }
+  if (bt.dataset.pdis != null) { const p = PROPS[+bt.dataset.pdis]; delete PDRAFT[p.key]; lsS("recetario-props-drafts-v1", PDRAFT); renderProps(); return; }
+  if (bt.dataset.pint != null) {
+    const i = +bt.dataset.pint, p = PROPS[i], d = cleanDraft(PDRAFT[p.key]); if (!d) return;
+    const sel = document.querySelector(`select[data-pcat="${i}"]`); if (sel) d.category = sel.value;
+    bt.disabled = true;
+    try {
+      const rec = { id: nextId(), title: d.title, category: d.category, blocks: d.blocks, images: [], updated: new Date().toISOString() };
+      if (p.url) rec.url = p.url;
+      await persist(rec);
+      PDONE[p.key] = "integrada (nº " + rec.id + ")"; lsS("recetario-props-done-v1", PDONE);
+      delete PDRAFT[p.key]; lsS("recetario-props-drafts-v1", PDRAFT);
+      propsBadge(); renderProps(); toast("Integrada. Ábrela con el lápiz para retocarla y poner la foto.");
+      $("props-ov").hidden = true; location.hash = "#r" + rec.id;
+    } catch (err) { bt.disabled = false; toast("No se ha podido guardar la receta."); }
+  }
 });
-$("props-copy").addEventListener("click", async () => {
-  const sel = PROPS.filter(p => !p.done && propSel.has(p.key));
-  const txt = "Integra en el recetario estas recetas propuestas por el formulario:\n" + sel.map(p => `- ${p.title} (enviada ${p.date}${p.who ? ", de " + p.who : ""})`).join("\n");
-  try { await navigator.clipboard.writeText(txt); toast("Copiado. Pégalo en el chat con Claude."); }
-  catch (e) { window.prompt("Copia este texto y pégalo en el chat:", txt); }
+$("props-copy").addEventListener("click", () => {
+  const sel = PROPS.filter(p => !isDone(p) && propSel.has(p.key));
+  copyText(propChatText(sel), "Copiado. Pégalo en el chat con Claude.");
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("props-ov").hidden) $("props-ov").hidden = true; });
 propsBadge();
